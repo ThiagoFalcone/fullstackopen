@@ -20,6 +20,8 @@ Copie `.env.example` para `.env` e preencha `MONGODB_URI`, `TEST_MONGODB_URI` e 
 
 ## Testes
 
+`npm run start:test` sobe o servidor usando `TEST_MONGODB_URI` e liga a rota `POST /api/testing/reset`, que apaga blogs e usuários. Ela só existe com `NODE_ENV=test` e é usada pelos testes e2e da parte 5.
+
 Os testes de API usam o banco de `TEST_MONGODB_URI` e apagam os dados dele. Nunca aponte para o banco de produção.
 
 ```powershell
