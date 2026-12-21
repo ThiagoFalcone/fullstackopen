@@ -48,3 +48,50 @@ button {
 button:hover {
   background: #1d4ed8;
 }
+
+/* barra de navegacao (5.30) */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #e5e7eb;
+}
+
+.menu a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu span {
+  margin-left: auto;
+}
+
+/* notificacoes (5.30) */
+.success,
+.error {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border: 2px solid;
+  border-radius: 6px;
+  font-size: 1.05rem;
+}
+
+.success {
+  color: #15803d;
+  border-color: #15803d;
+  background: #dcfce7;
+}
+
+.error {
+  color: #ff0000;
+  border-color: #ff0000;
+  background: #fee2e2;
+}
