@@ -35,6 +35,14 @@ const generateId = () => String(Math.floor(Math.random() * 1000000))
 app.post('/api/persons', (request, response) => {
   const body = request.body
 
+  if (!body.name || !body.number) {
+    return response.status(400).json({ error: 'name or number is missing' })
+  }
+
+  if (persons.some(person => person.name === body.name)) {
+    return response.status(400).json({ error: 'name must be unique' })
+  }
+
   const person = {
     id: generateId(),
     name: body.name,
