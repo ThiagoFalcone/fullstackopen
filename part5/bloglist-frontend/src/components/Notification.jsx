@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 const Notification = ({ notification }) => {
   if (notification === null) {
     return null
@@ -8,6 +10,13 @@ const Notification = ({ notification }) => {
       {notification.message}
     </div>
   )
+}
+
+Notification.propTypes = {
+  notification: PropTypes.shape({
+    message: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired
+  })
 }
 
 export default Notification
