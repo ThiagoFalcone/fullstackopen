@@ -1,5 +1,5 @@
 import { test, expect, describe, beforeEach } from '@playwright/test'
-import { loginWith } from './helper'
+import { loginWith, createBlog } from './helper'
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
@@ -33,6 +33,22 @@ describe('Blog app', () => {
       await expect(errorDiv).toHaveCSS('border-style', 'solid')
       await expect(errorDiv).toHaveCSS('color', 'rgb(255, 0, 0)')
       await expect(page.getByText('Thiago Falcone logged in')).not.toBeVisible()
+    })
+  })
+
+  describe('When logged in', () => {
+    beforeEach(async ({ page }) => {
+      await loginWith(page, 'thiago', 'sekret')
+    })
+
+    test('a new blog can be created', async ({ page }) => {
+      await createBlog(page, {
+        title: 'Testing with Playwright',
+        author: 'Thiago Falcone',
+        url: 'https://playwright.dev'
+      })
+
+      await expect(page.getByText('Testing with Playwright Thiago Falcone')).toBeVisible()
     })
   })
 })
