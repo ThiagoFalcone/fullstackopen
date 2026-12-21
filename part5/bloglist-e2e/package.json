@@ -1,0 +1,15 @@
+{
+  "name": "bloglist-e2e",
+  "version": "1.0.0",
+  "description": "Testes e2e do blog list (Playwright)",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
