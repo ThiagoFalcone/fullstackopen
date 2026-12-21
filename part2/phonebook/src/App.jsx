@@ -38,6 +38,13 @@ const App = () => {
             setNewName('')
             setNewNumber('')
           })
+          .catch(() => {
+            showNotification(
+              `Information of ${existingPerson.name} has already been removed from server`,
+              'error'
+            )
+            setPersons(persons.filter(p => p.id !== existingPerson.id))
+          })
       }
       return
     }
@@ -62,6 +69,13 @@ const App = () => {
     personService
       .remove(person.id)
       .then(() => setPersons(persons.filter(p => p.id !== person.id)))
+      .catch(() => {
+        showNotification(
+          `Information of ${person.name} has already been removed from server`,
+          'error'
+        )
+        setPersons(persons.filter(p => p.id !== person.id))
+      })
   }
 
   const personsToShow = persons.filter(person =>
