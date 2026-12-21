@@ -5,13 +5,17 @@ const supertest = require('supertest')
 const helper = require('./test_helper')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 
 const api = supertest(app)
 
 describe('when there are initially some blogs saved', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
-    await Blog.insertMany(helper.initialBlogs)
+    await User.deleteMany({})
+
+    const user = await new User({ username: 'root', passwordHash: 'x' }).save()
+    await Blog.insertMany(helper.initialBlogs.map(blog => ({ ...blog, user: user._id })))
   })
 
   test('blogs are returned as json', async () => {
