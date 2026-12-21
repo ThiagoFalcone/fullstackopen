@@ -118,6 +118,33 @@ describe('when there are initially some blogs saved', () => {
       await api.delete('/api/blogs/123').expect(400)
     })
   })
+
+  describe('update of a blog', () => {
+    test('succeeds in changing the likes', async () => {
+      const blogsAtStart = await helper.blogsInDb()
+      const blogToUpdate = blogsAtStart[0]
+
+      const response = await api
+        .put(`/api/blogs/${blogToUpdate.id}`)
+        .send({ ...blogToUpdate, likes: blogToUpdate.likes + 1 })
+        .expect(200)
+
+      assert.strictEqual(response.body.likes, blogToUpdate.likes + 1)
+
+      const blogsAtEnd = await helper.blogsInDb()
+      const updated = blogsAtEnd.find(blog => blog.id === blogToUpdate.id)
+      assert.strictEqual(updated.likes, blogToUpdate.likes + 1)
+    })
+
+    test('fails with status 404 if the blog does not exist', async () => {
+      const id = new mongoose.Types.ObjectId().toString()
+
+      await api
+        .put(`/api/blogs/${id}`)
+        .send({ title: 'x', url: 'http://x.com', likes: 1 })
+        .expect(404)
+    })
+  })
 })
 
 after(async () => {
