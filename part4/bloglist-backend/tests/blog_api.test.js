@@ -99,6 +99,25 @@ describe('when there are initially some blogs saved', () => {
       assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
     })
   })
+
+  describe('deletion of a blog', () => {
+    test('succeeds with status 204 if id is valid', async () => {
+      const blogsAtStart = await helper.blogsInDb()
+      const blogToDelete = blogsAtStart[0]
+
+      await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+
+      const blogsAtEnd = await helper.blogsInDb()
+      assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length - 1)
+
+      const titles = blogsAtEnd.map(blog => blog.title)
+      assert.ok(!titles.includes(blogToDelete.title))
+    })
+
+    test('fails with status 400 if id is malformatted', async () => {
+      await api.delete('/api/blogs/123').expect(400)
+    })
+  })
 })
 
 after(async () => {
