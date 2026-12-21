@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
+import Notification from './components/Notification'
 import personService from './services/persons'
 
 const App = () => {
@@ -9,12 +10,18 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
+  const [notification, setNotification] = useState(null)
 
   useEffect(() => {
     personService
       .getAll()
       .then(initialPersons => setPersons(initialPersons))
   }, [])
+
+  const showNotification = (message, type = 'success') => {
+    setNotification({ message, type })
+    setTimeout(() => setNotification(null), 5000)
+  }
 
   const addPerson = (event) => {
     event.preventDefault()
@@ -27,6 +34,7 @@ const App = () => {
           .update(existingPerson.id, { ...existingPerson, number: newNumber })
           .then(updatedPerson => {
             setPersons(persons.map(p => p.id !== existingPerson.id ? p : updatedPerson))
+            showNotification(`Updated ${updatedPerson.name}`)
             setNewName('')
             setNewNumber('')
           })
@@ -40,6 +48,7 @@ const App = () => {
       .create(personObject)
       .then(createdPerson => {
         setPersons(persons.concat(createdPerson))
+        showNotification(`Added ${createdPerson.name}`)
         setNewName('')
         setNewNumber('')
       })
@@ -62,6 +71,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification notification={notification} />
       <Filter value={filter} onChange={(event) => setFilter(event.target.value)} />
       <h3>add a new</h3>
       <PersonForm
