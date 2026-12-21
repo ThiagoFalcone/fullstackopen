@@ -8,7 +8,7 @@ const blogStyle = {
   marginBottom: 5
 }
 
-const Blog = ({ blog }) => {
+const Blog = ({ blog, updateBlog }) => {
   const [visible, setVisible] = useState(false)
 
   return (
@@ -22,7 +22,10 @@ const Blog = ({ blog }) => {
       {visible && (
         <div>
           <div>{blog.url}</div>
-          <div>likes {blog.likes}</div>
+          <div>
+            likes {blog.likes}{' '}
+            <button onClick={() => updateBlog(blog)}>like</button>
+          </div>
           <div>{blog.user?.name}</div>
         </div>
       )}

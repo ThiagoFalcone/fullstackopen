@@ -59,6 +59,18 @@ const App = () => {
     }
   }
 
+  const updateBlog = async (blog) => {
+    const updatedBlog = await blogService.update(blog.id, {
+      title: blog.title,
+      author: blog.author,
+      url: blog.url,
+      likes: blog.likes + 1,
+      user: blog.user.id
+    })
+
+    setBlogs(blogs.map(b => b.id === blog.id ? updatedBlog : b))
+  }
+
   const handleLogout = () => {
     window.localStorage.removeItem('loggedBlogappUser')
     blogService.setToken(null)
@@ -107,7 +119,7 @@ const App = () => {
         <BlogForm createBlog={createBlog} />
       </Togglable>
       {blogs.map(blog => (
-        <Blog key={blog.id} blog={blog} />
+        <Blog key={blog.id} blog={blog} updateBlog={updateBlog} />
       ))}
     </div>
   )
