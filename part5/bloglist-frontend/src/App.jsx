@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import Notification from './components/Notification'
-import Togglable from './components/Togglable'
+import Menu from './components/Menu'
 import blogService from './services/blogs'
 import loginService from './services/login'
 
@@ -12,7 +13,6 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
   const [notification, setNotification] = useState(null)
-  const blogFormRef = useRef()
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -51,7 +51,6 @@ const App = () => {
   const createBlog = async (blogObject) => {
     try {
       const createdBlog = await blogService.create(blogObject)
-      blogFormRef.current.toggleVisibility()
       setBlogs(blogs.concat(createdBlog))
       notify(`a new blog ${createdBlog.title} by ${createdBlog.author} added`)
     } catch (error) {
@@ -126,24 +125,28 @@ const App = () => {
 
   return (
     <div>
+      <Menu user={user} onLogout={handleLogout} />
       <h2>blogs</h2>
       <Notification notification={notification} />
-      <p>
-        {user.name} logged in
-        <button onClick={handleLogout}>logout</button>
-      </p>
-      <Togglable buttonLabel="new blog" ref={blogFormRef}>
-        <BlogForm createBlog={createBlog} />
-      </Togglable>
-      {[...blogs].sort((a, b) => b.likes - a.likes).map(blog => (
-        <Blog
-          key={blog.id}
-          blog={blog}
-          updateBlog={updateBlog}
-          removeBlog={removeBlog}
-          canRemove={blog.user?.username === user.username}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <div>
+              {[...blogs].sort((a, b) => b.likes - a.likes).map(blog => (
+                <Blog
+                  key={blog.id}
+                  blog={blog}
+                  updateBlog={updateBlog}
+                  removeBlog={removeBlog}
+                  canRemove={blog.user?.username === user.username}
+                />
+              ))}
+            </div>
+          }
         />
-      ))}
+        <Route path="/create" element={<BlogForm createBlog={createBlog} />} />
+      </Routes>
     </div>
   )
 }
