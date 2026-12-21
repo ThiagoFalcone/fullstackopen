@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import { describe, test, expect } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, test, expect, vi } from 'vitest'
 import Blog from './Blog'
 
 const blog = {
@@ -19,5 +20,15 @@ describe('<Blog />', () => {
     expect(screen.getByText(/Thiago Falcone/)).toBeVisible()
     expect(screen.queryByText(blog.url)).toBeNull()
     expect(screen.queryByText(/likes 7/)).toBeNull()
+  })
+
+  test('shows url and likes after clicking the view button', async () => {
+    const user = userEvent.setup()
+    render(<Blog blog={blog} updateBlog={() => {}} removeBlog={() => {}} />)
+
+    await user.click(screen.getByText('view'))
+
+    expect(screen.getByText(blog.url)).toBeVisible()
+    expect(screen.getByText(/likes 7/)).toBeVisible()
   })
 })
