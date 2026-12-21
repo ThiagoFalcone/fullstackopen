@@ -41,6 +41,54 @@ describe('when there is initially one user in db', () => {
     assert.ok(usernames.includes(newUser.username))
   })
 
+  test('creation fails with 400 if username is already taken', async () => {
+    const usersAtStart = await helper.usersInDb()
+
+    const result = await api
+      .post('/api/users')
+      .send({ username: 'root', name: 'Superuser', password: 'salainen' })
+      .expect(400)
+      .expect('Content-Type', /application\/json/)
+
+    assert.ok(result.body.error.includes('expected `username` to be unique'))
+
+    const usersAtEnd = await helper.usersInDb()
+    assert.strictEqual(usersAtEnd.length, usersAtStart.length)
+  })
+
+  test('creation fails with 400 if username is shorter than 3 characters', async () => {
+    const usersAtStart = await helper.usersInDb()
+
+    await api
+      .post('/api/users')
+      .send({ username: 'ab', name: 'Curto', password: 'salainen' })
+      .expect(400)
+
+    const usersAtEnd = await helper.usersInDb()
+    assert.strictEqual(usersAtEnd.length, usersAtStart.length)
+  })
+
+  test('creation fails with 400 if password is shorter than 3 characters', async () => {
+    const usersAtStart = await helper.usersInDb()
+
+    const result = await api
+      .post('/api/users')
+      .send({ username: 'novousuario', name: 'Senha Curta', password: 'ab' })
+      .expect(400)
+
+    assert.ok(result.body.error.includes('password must be at least 3 characters long'))
+
+    const usersAtEnd = await helper.usersInDb()
+    assert.strictEqual(usersAtEnd.length, usersAtStart.length)
+  })
+
+  test('creation fails with 400 if password is missing', async () => {
+    await api
+      .post('/api/users')
+      .send({ username: 'semsenha', name: 'Sem Senha' })
+      .expect(400)
+  })
+
   test('the password hash is never returned', async () => {
     const response = await api.get('/api/users').expect(200)
 
