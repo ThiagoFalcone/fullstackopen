@@ -31,4 +31,17 @@ describe('<Blog />', () => {
     expect(screen.getByText(blog.url)).toBeVisible()
     expect(screen.getByText(/likes 7/)).toBeVisible()
   })
+
+  test('calls the like handler twice when the like button is clicked twice', async () => {
+    const user = userEvent.setup()
+    const updateBlog = vi.fn()
+    render(<Blog blog={blog} updateBlog={updateBlog} removeBlog={() => {}} />)
+
+    await user.click(screen.getByText('view'))
+    const likeButton = screen.getByText('like')
+    await user.click(likeButton)
+    await user.click(likeButton)
+
+    expect(updateBlog).toHaveBeenCalledTimes(2)
+  })
 })
