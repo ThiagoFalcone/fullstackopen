@@ -5,12 +5,17 @@ const loginWith = async (page, username, password) => {
 }
 
 const createBlog = async (page, { title, author, url }) => {
-  await page.getByRole('button', { name: 'new blog' }).click()
+  await page.getByRole('link', { name: 'new blog' }).click()
   await page.getByPlaceholder('title of the blog').fill(title)
   await page.getByPlaceholder('author of the blog').fill(author)
   await page.getByPlaceholder('url of the blog').fill(url)
   await page.getByRole('button', { name: 'create' }).click()
-  await page.getByText(`${title} ${author}`).waitFor()
+  await page.getByRole('link', { name: `${title} ${author}` }).waitFor()
 }
 
-export { loginWith, createBlog }
+const openBlog = async (page, title, author) => {
+  await page.getByRole('link', { name: `${title} ${author}` }).click()
+  await page.getByRole('heading', { name: `${title} ${author}` }).waitFor()
+}
+
+export { loginWith, createBlog, openBlog }

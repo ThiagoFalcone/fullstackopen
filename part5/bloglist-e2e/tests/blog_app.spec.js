@@ -1,5 +1,5 @@
 import { test, expect, describe, beforeEach } from '@playwright/test'
-import { loginWith, createBlog } from './helper'
+import { loginWith, createBlog, openBlog } from './helper'
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
@@ -48,7 +48,7 @@ describe('Blog app', () => {
         url: 'https://playwright.dev'
       })
 
-      await expect(page.getByText('Testing with Playwright Thiago Falcone')).toBeVisible()
+      await expect(page.getByRole('link', { name: 'Testing with Playwright Thiago Falcone' })).toBeVisible()
     })
 
     test('a blog can be liked', async ({ page }) => {
@@ -58,10 +58,10 @@ describe('Blog app', () => {
         url: 'https://playwright.dev'
       })
 
-      await page.getByRole('button', { name: 'view' }).click()
-      await expect(page.getByText('likes 0')).toBeVisible()
+      await openBlog(page, 'Likes testing', 'Thiago Falcone')
+      await expect(page.getByText('0 likes')).toBeVisible()
       await page.getByRole('button', { name: 'like' }).click()
-      await expect(page.getByText('likes 1')).toBeVisible()
+      await expect(page.getByText('1 likes')).toBeVisible()
     })
 
     test('the user who created a blog can delete it', async ({ page }) => {
@@ -73,10 +73,11 @@ describe('Blog app', () => {
 
       page.once('dialog', dialog => dialog.accept())
 
-      await page.getByRole('button', { name: 'view' }).click()
+      await openBlog(page, 'Blog to delete', 'Thiago Falcone')
       await page.getByRole('button', { name: 'remove' }).click()
 
-      await expect(page.getByText('Blog to delete Thiago Falcone')).not.toBeVisible()
+      await expect(page).toHaveURL('/')
+      await expect(page.getByRole('link', { name: 'Blog to delete Thiago Falcone' })).not.toBeVisible()
     })
 
     test('only the creator sees the remove button', async ({ page, request }) => {
@@ -93,7 +94,7 @@ describe('Blog app', () => {
       })
       await loginWith(page, 'outra', 'sekret')
 
-      await page.getByRole('button', { name: 'view' }).click()
+      await openBlog(page, 'Blog of the first user', 'Thiago Falcone')
       await expect(page.getByText('https://playwright.dev')).toBeVisible()
       await expect(page.getByRole('button', { name: 'remove' })).not.toBeVisible()
     })
@@ -106,13 +107,14 @@ describe('Blog app', () => {
       }
 
       const curtir = async (title, vezes) => {
-        const blog = page.locator('.blog').filter({ hasText: `${title} Autor` })
-        await blog.getByRole('button', { name: 'view' }).click()
+        await openBlog(page, title, 'Autor')
 
         for (let i = 1; i <= vezes; i++) {
-          await blog.getByRole('button', { name: 'like' }).click()
-          await expect(blog.getByText(`likes ${i}`)).toBeVisible()
+          await page.getByRole('button', { name: 'like' }).click()
+          await expect(page.getByText(`${i} likes`)).toBeVisible()
         }
+
+        await page.getByRole('link', { name: 'blogs' }).click()
       }
 
       await curtir('Segundo', 1)
