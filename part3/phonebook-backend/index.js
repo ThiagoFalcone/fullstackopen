@@ -1,9 +1,12 @@
 const express = require('express')
 const morgan = require('morgan')
+const Person = require('./models/person')
+
 const app = express()
 
 app.use(express.static('dist'))
 app.use(express.json())
+
 morgan.token('body', (request) =>
   request.method === 'POST' ? JSON.stringify(request.body) : ''
 )
@@ -17,7 +20,9 @@ let persons = [
 ]
 
 app.get('/api/persons', (request, response) => {
-  response.json(persons)
+  Person.find({}).then(savedPersons => {
+    response.json(savedPersons)
+  })
 })
 
 app.get('/api/persons/:id', (request, response) => {
