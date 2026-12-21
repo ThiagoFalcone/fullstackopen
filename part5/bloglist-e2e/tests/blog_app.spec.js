@@ -78,5 +78,24 @@ describe('Blog app', () => {
 
       await expect(page.getByText('Blog to delete Thiago Falcone')).not.toBeVisible()
     })
+
+    test('only the creator sees the remove button', async ({ page, request }) => {
+      await createBlog(page, {
+        title: 'Blog of the first user',
+        author: 'Thiago Falcone',
+        url: 'https://playwright.dev'
+      })
+
+      await page.getByRole('button', { name: 'logout' }).click()
+
+      await request.post('/api/users', {
+        data: { name: 'Outra Pessoa', username: 'outra', password: 'sekret' }
+      })
+      await loginWith(page, 'outra', 'sekret')
+
+      await page.getByRole('button', { name: 'view' }).click()
+      await expect(page.getByText('https://playwright.dev')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'remove' })).not.toBeVisible()
+    })
   })
 })
