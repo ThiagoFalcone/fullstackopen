@@ -36,3 +36,9 @@ No Render (Web Service apontando para este repositório):
 O `build:ui` gera o build de `part2/phonebook` e copia para `dist`, que o express serve.
 
 Endereço do deploy: _preencher depois de publicar_
+
+## Lint
+
+```powershell
+npm run lint
+```
