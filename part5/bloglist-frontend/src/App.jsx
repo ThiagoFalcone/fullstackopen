@@ -98,7 +98,7 @@ const App = () => {
       <div>
         <h2>log in to application</h2>
         <Notification notification={notification} />
-        <form onSubmit={handleLogin}>
+        <form className="form" onSubmit={handleLogin}>
           <div>
             <label>
               username
