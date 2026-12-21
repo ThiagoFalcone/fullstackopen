@@ -17,6 +17,22 @@ O servidor sobe na porta `3001` (ou na que estiver em `PORT`).
 - `DELETE /api/persons/:id`
 - `GET /info`
 
-## Publicação
+## Variáveis de ambiente
 
-Exercícios 3.10, 3.11 e 3.21: preencher aqui o endereço do deploy depois de publicar.
+Copie `.env.example` para `.env` e preencha:
+
+- `MONGODB_URI` - string de conexão do MongoDB Atlas
+- `PORT` - porta do servidor (opcional)
+
+## Publicação (3.10, 3.11 e 3.21)
+
+No Render (Web Service apontando para este repositório):
+
+- Root directory: `part3/phonebook-backend`
+- Build command: `npm install && npm run build:ui`
+- Start command: `npm start`
+- Environment: `MONGODB_URI` com a string do Atlas
+
+O `build:ui` gera o build de `part2/phonebook` e copia para `dist`, que o express serve.
+
+Endereço do deploy: _preencher depois de publicar_
