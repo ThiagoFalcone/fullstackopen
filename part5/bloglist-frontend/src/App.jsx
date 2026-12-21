@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useNavigate } from 'react-router-dom'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import BlogView from './components/BlogView'
@@ -14,6 +14,7 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
   const [notification, setNotification] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -53,6 +54,7 @@ const App = () => {
     try {
       const createdBlog = await blogService.create(blogObject)
       setBlogs(blogs.concat(createdBlog))
+      navigate('/')
       notify(`a new blog ${createdBlog.title} by ${createdBlog.author} added`)
     } catch (error) {
       notify(error.response?.data?.error ?? 'could not create the blog', 'error')
@@ -79,6 +81,7 @@ const App = () => {
     try {
       await blogService.remove(blog.id)
       setBlogs(blogs.filter(b => b.id !== blog.id))
+      navigate('/')
     } catch (error) {
       notify(error.response?.data?.error ?? 'could not remove the blog', 'error')
     }
