@@ -1,6 +1,6 @@
 import Country from './Country'
 
-const Countries = ({ countries }) => {
+const Countries = ({ countries, onShow }) => {
   if (countries.length > 10) {
     return <div>Too many matches, specify another filter</div>
   }
@@ -12,7 +12,10 @@ const Countries = ({ countries }) => {
   return (
     <div>
       {countries.map(country => (
-        <div key={country.cca3}>{country.name.common}</div>
+        <div key={country.cca3}>
+          {country.name.common}{' '}
+          <button onClick={() => onShow(country)}>show</button>
+        </div>
       ))}
     </div>
   )
