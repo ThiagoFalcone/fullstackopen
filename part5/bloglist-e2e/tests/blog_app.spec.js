@@ -50,5 +50,18 @@ describe('Blog app', () => {
 
       await expect(page.getByText('Testing with Playwright Thiago Falcone')).toBeVisible()
     })
+
+    test('a blog can be liked', async ({ page }) => {
+      await createBlog(page, {
+        title: 'Likes testing',
+        author: 'Thiago Falcone',
+        url: 'https://playwright.dev'
+      })
+
+      await page.getByRole('button', { name: 'view' }).click()
+      await expect(page.getByText('likes 0')).toBeVisible()
+      await page.getByRole('button', { name: 'like' }).click()
+      await expect(page.getByText('likes 1')).toBeVisible()
+    })
   })
 })
