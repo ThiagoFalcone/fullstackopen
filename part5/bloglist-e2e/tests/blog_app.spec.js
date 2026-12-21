@@ -63,5 +63,20 @@ describe('Blog app', () => {
       await page.getByRole('button', { name: 'like' }).click()
       await expect(page.getByText('likes 1')).toBeVisible()
     })
+
+    test('the user who created a blog can delete it', async ({ page }) => {
+      await createBlog(page, {
+        title: 'Blog to delete',
+        author: 'Thiago Falcone',
+        url: 'https://playwright.dev'
+      })
+
+      page.once('dialog', dialog => dialog.accept())
+
+      await page.getByRole('button', { name: 'view' }).click()
+      await page.getByRole('button', { name: 'remove' }).click()
+
+      await expect(page.getByText('Blog to delete Thiago Falcone')).not.toBeVisible()
+    })
   })
 })
