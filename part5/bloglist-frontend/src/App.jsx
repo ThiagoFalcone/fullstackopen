@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Blog from './components/Blog'
 import Notification from './components/Notification'
+import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import loginService from './services/login'
 
@@ -13,6 +14,7 @@ const App = () => {
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
   const [notification, setNotification] = useState(null)
+  const blogFormRef = useRef()
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -53,6 +55,7 @@ const App = () => {
 
     try {
       const createdBlog = await blogService.create({ title, author, url })
+      blogFormRef.current.toggleVisibility()
       setBlogs(blogs.concat(createdBlog))
       setTitle('')
       setAuthor('')
@@ -107,22 +110,24 @@ const App = () => {
         {user.name} logged in
         <button onClick={handleLogout}>logout</button>
       </p>
-      <h2>create new</h2>
-      <form onSubmit={handleCreate}>
-        <div>
-          title
-          <input value={title} onChange={({ target }) => setTitle(target.value)} />
-        </div>
-        <div>
-          author
-          <input value={author} onChange={({ target }) => setAuthor(target.value)} />
-        </div>
-        <div>
-          url
-          <input value={url} onChange={({ target }) => setUrl(target.value)} />
-        </div>
-        <button type="submit">create</button>
-      </form>
+      <Togglable buttonLabel="new blog" ref={blogFormRef}>
+        <h2>create new</h2>
+        <form onSubmit={handleCreate}>
+          <div>
+            title
+            <input value={title} onChange={({ target }) => setTitle(target.value)} />
+          </div>
+          <div>
+            author
+            <input value={author} onChange={({ target }) => setAuthor(target.value)} />
+          </div>
+          <div>
+            url
+            <input value={url} onChange={({ target }) => setUrl(target.value)} />
+          </div>
+          <button type="submit">create</button>
+        </form>
+      </Togglable>
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
       ))}
