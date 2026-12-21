@@ -71,6 +71,19 @@ const App = () => {
     setBlogs(blogs.map(b => b.id === blog.id ? { ...updatedBlog, user: blog.user } : b))
   }
 
+  const removeBlog = async (blog) => {
+    if (!window.confirm(`Remove blog ${blog.title} by ${blog.author}`)) {
+      return
+    }
+
+    try {
+      await blogService.remove(blog.id)
+      setBlogs(blogs.filter(b => b.id !== blog.id))
+    } catch (error) {
+      notify(error.response?.data?.error ?? 'could not remove the blog', 'error')
+    }
+  }
+
   const handleLogout = () => {
     window.localStorage.removeItem('loggedBlogappUser')
     blogService.setToken(null)
@@ -119,7 +132,13 @@ const App = () => {
         <BlogForm createBlog={createBlog} />
       </Togglable>
       {[...blogs].sort((a, b) => b.likes - a.likes).map(blog => (
-        <Blog key={blog.id} blog={blog} updateBlog={updateBlog} />
+        <Blog
+          key={blog.id}
+          blog={blog}
+          updateBlog={updateBlog}
+          removeBlog={removeBlog}
+          canRemove={blog.user?.username === user.username}
+        />
       ))}
     </div>
   )
