@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
+import BlogView from './components/BlogView'
 import Notification from './components/Notification'
 import Menu from './components/Menu'
 import blogService from './services/blogs'
@@ -134,15 +135,20 @@ const App = () => {
           element={
             <div>
               {[...blogs].sort((a, b) => b.likes - a.likes).map(blog => (
-                <Blog
-                  key={blog.id}
-                  blog={blog}
-                  updateBlog={updateBlog}
-                  removeBlog={removeBlog}
-                  canRemove={blog.user?.username === user.username}
-                />
+                <Blog key={blog.id} blog={blog} />
               ))}
             </div>
+          }
+        />
+        <Route
+          path="/blogs/:id"
+          element={
+            <BlogView
+              blogs={blogs}
+              user={user}
+              updateBlog={updateBlog}
+              removeBlog={removeBlog}
+            />
           }
         />
         <Route path="/create" element={<BlogForm createBlog={createBlog} />} />
