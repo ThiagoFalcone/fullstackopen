@@ -37,4 +37,21 @@ const mostBlogs = (blogs) => {
   return { author, blogs: quantidade }
 }
 
-module.exports = { dummy, totalLikes, favoriteBlog, mostBlogs }
+const mostLikes = (blogs) => {
+  if (blogs.length === 0) {
+    return null
+  }
+
+  const contagem = new Map()
+  blogs.forEach(blog => {
+    contagem.set(blog.author, (contagem.get(blog.author) || 0) + blog.likes)
+  })
+
+  const [author, likes] = [...contagem.entries()].reduce(
+    (maior, atual) => atual[1] > maior[1] ? atual : maior
+  )
+
+  return { author, likes }
+}
+
+module.exports = { dummy, totalLikes, favoriteBlog, mostBlogs, mostLikes }
