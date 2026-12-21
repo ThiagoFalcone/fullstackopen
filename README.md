@@ -16,3 +16,7 @@ Exercícios do curso [Full Stack Open](https://fullstackopen.com) (Partes 0 a 5)
 - Os exercícios de leitura (0.1 a 0.3) não têm código.
 - Deploy (3.10, 3.21), banco MongoDB Atlas e a chave do OpenWeatherMap (2.20) dependem de contas suas. Os READMEs dizem onde preencher.
 - Cada exercício tem o seu commit, no formato `tipo: número descrição`.
+
+## Licença
+
+Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE).
