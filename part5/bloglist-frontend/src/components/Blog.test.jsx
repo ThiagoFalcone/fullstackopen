@@ -1,0 +1,23 @@
+import { render, screen } from '@testing-library/react'
+import { describe, test, expect } from 'vitest'
+import Blog from './Blog'
+
+const blog = {
+  id: '1',
+  title: 'Component testing is done with react-testing-library',
+  author: 'Thiago Falcone',
+  url: 'https://fullstackopen.com/en/part5/testing_react_apps',
+  likes: 7,
+  user: { username: 'thiago', name: 'Thiago' }
+}
+
+describe('<Blog />', () => {
+  test('renders title and author, but not url or likes by default', () => {
+    render(<Blog blog={blog} updateBlog={() => {}} removeBlog={() => {}} />)
+
+    expect(screen.getByText(/Component testing is done with react-testing-library/)).toBeVisible()
+    expect(screen.getByText(/Thiago Falcone/)).toBeVisible()
+    expect(screen.queryByText(blog.url)).toBeNull()
+    expect(screen.queryByText(/likes 7/)).toBeNull()
+  })
+})
