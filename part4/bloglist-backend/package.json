@@ -4,8 +4,9 @@
   "description": "Backend do blog list (Full Stack Open, parte 4)",
   "main": "index.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env index.js",
-    "dev": "node --env-file-if-exists=.env --watch index.js"
+    "start": "cross-env NODE_ENV=production node --env-file-if-exists=.env index.js",
+    "dev": "cross-env NODE_ENV=development node --env-file-if-exists=.env --watch index.js",
+    "test": "cross-env NODE_ENV=test node --env-file-if-exists=.env --test --test-concurrency=1"
   },
   "license": "UNLICENSED",
   "type": "commonjs",
@@ -13,5 +14,8 @@
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }
