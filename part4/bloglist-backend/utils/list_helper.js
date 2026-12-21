@@ -2,4 +2,8 @@ const dummy = (blogs) => {
   return 1
 }
 
-module.exports = { dummy }
+const totalLikes = (blogs) => {
+  return blogs.reduce((soma, blog) => soma + blog.likes, 0)
+}
+
+module.exports = { dummy, totalLikes }
