@@ -97,5 +97,31 @@ describe('Blog app', () => {
       await expect(page.getByText('https://playwright.dev')).toBeVisible()
       await expect(page.getByRole('button', { name: 'remove' })).not.toBeVisible()
     })
+
+    test('blogs are ordered by likes, most liked first', async ({ page }) => {
+      const blogs = ['Primeiro', 'Segundo', 'Terceiro']
+
+      for (const title of blogs) {
+        await createBlog(page, { title, author: 'Autor', url: 'https://playwright.dev' })
+      }
+
+      const curtir = async (title, vezes) => {
+        const blog = page.locator('.blog').filter({ hasText: `${title} Autor` })
+        await blog.getByRole('button', { name: 'view' }).click()
+
+        for (let i = 1; i <= vezes; i++) {
+          await blog.getByRole('button', { name: 'like' }).click()
+          await expect(blog.getByText(`likes ${i}`)).toBeVisible()
+        }
+      }
+
+      await curtir('Segundo', 1)
+      await curtir('Terceiro', 3)
+
+      const items = page.locator('.blog')
+      await expect(items.nth(0)).toContainText('Terceiro')
+      await expect(items.nth(1)).toContainText('Segundo')
+      await expect(items.nth(2)).toContainText('Primeiro')
+    })
   })
 })
